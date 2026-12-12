@@ -1,0 +1,16 @@
+# /etc/systemd/system/mqtt-parser.service  (oppure ~/.config/systemd/user/)
+[Unit]
+Description=MQTT parser STM -> DB
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /percorso/mqtt_parser/mqtt_parser.py --foreground
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
